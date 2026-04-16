@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Roxy Jean E. Caruana | Digital Garden</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-light: #ffd6e0;
+            --pink-main: #ff6b9d;
+            --pink-deep: #e91e63;
+            --purple-light: #e1bee7;
+            --purple-main: #9c27b0;
+            --purple-deep: #7b1fa2;
+            --lavender: #f3e5f5;
+            --white: #ffffff;
+            --text-dark: #4a148c;
+            --text-muted: #9c27b0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #f3e5f5 50%, #f8e1f4 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floral Decorations */
+        .vine-decoration {
+            position: fixed;
+            width: 200px;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .vine-left {
+            left: 0;
+            top: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 800'%3E%3Cpath d='M50,0 Q30,100 50,200 T50,400 T50,600 T50,800' fill='none' stroke='%23ff6b9d' stroke-width='2' opacity='0.4'/%3E%3Cpath d='M50,50 Q70,150 50,250' fill='none' stroke='%239c27b0' stroke-width='1.5' opacity='0.3'/%3E%3Ccircle cx='50' cy='100' r='3' fill='%23ff6b9d' opacity='0.6'/%3E%3Ccircle cx='45' cy='180' r='4' fill='%239c27b0' opacity='0.4'/%3E%3Ccircle cx='55' cy='300' r='3' fill='%23ff6b9d' opacity='0.5'/%3E%3Ccircle cx='50' cy='450' r='4' fill='%239c27b0' opacity='0.4'/%3E%3Ccircle cx='48' cy='600' r='3' fill='%23ff6b9d' opacity='0.6'/%3E%3C/svg%3E") no-repeat center/contain;
+        }
+
+        .vine-right {
+            right: 0;
+            top: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 800'%3E%3Cpath d='M50,0 Q70,100 50,200 T50,400 T50,600 T50,800' fill='none' stroke='%239c27b0' stroke-width='2' opacity='0.4'/%3E%3Cpath d='M50,100 Q30,200 50,300' fill='none' stroke='%23ff6b9d' stroke-width='1.5' opacity='0.3'/%3E%3Ccircle cx='50' cy='150' r='3' fill='%239c27b0' opacity='0.5'/%3E%3Ccircle cx='55' cy='280' r='4' fill='%23ff6b9d' opacity='0.4'/%3E%3Ccircle cx='45' cy='420' r='3' fill='%239c27b0' opacity='0.6'/%3E%3Ccircle cx='50' cy='550' r='4' fill='%23ff6b9d' opacity='0.4'/%3E%3C/svg%3E") no-repeat center/contain;
+        }
+
+        /* Floating Flowers */
+        .floating-flower {
+            position: fixed;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flower-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .flower-2 { top: 30%; right: 5%; animation-delay: 1s; }
+        .flower-3 { top: 60%; left: 3%; animation-delay: 2s; }
+        .flower-4 { top: 80%; right: 4%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,107,157,0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-frame {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--pink-main), var(--purple-main));
+            position: relative;
+            box-shadow: 0 5px 20px rgba(233,30,99,0.3);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 3px solid white;
+            overflow: hidden;
+        }
+
+        .profile-flower {
+            position: absolute;
+            bottom: -5px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--pink-deep), var(--purple-deep));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .birth-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .birth-date {
+            font-family: 'Playfair Display', serif;
+            color: var(--purple-main);
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .zodiac-sign {
+            background: linear-gradient(135deg, var(--pink-main), var(--purple-main));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 3px 10px rgba(233,30,99,0.3);
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,107,157,0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .contact-item strong {
+            color: var(--purple-deep);
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 3px 10px rgba(156,39,176,0.2);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--purple-deep);
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255,107,157,0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(156,39,176,0.1);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--pink-main), var(--purple-main));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(156,39,176,0.2);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .skill-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--purple-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Social Connect Section */
+        .social-section {
+            padding: 4rem 2rem;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid rgba(255,107,157,0.2);
+            border-bottom: 1px solid rgba(255,107,157,0.2);
+        }
+
+        .social-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .social-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--purple-deep);
+            margin-bottom: 0.5rem;
+        }
+
+        .social-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(156,39,176,0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--pink-main), var(--purple-main));
+            z-index: -1;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(233,30,99,0.4);
+        }
+
+        .social-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .social-btn:hover .social-label {
+            opacity: 1;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .about-section {
+            background: rgba(255,255,255,0.8);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255,107,157,0.2);
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .highlight {
+            color: var(--pink-deep);
+            font-weight: 600;
+        }
+
+        footer {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(243,229,245,0.9));
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-flower {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .name {
+                font-size: 1.8rem;
+            }
+            .contact-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            .birth-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floral Decorations -->
+    <div class="vine-decoration vine-left"></div>
+    <div class="vine-decoration vine-right"></div>
+    
+    <div class="floating-flower flower-1">🌸</div>
+    <div class="floating-flower flower-2">🌺</div>
+    <div class="floating-flower flower-3">🌷</div>
+    <div class="floating-flower flower-4">💮</div>
+
+    <!-- Header Section -->
+    <header class="header-section">
+        <div class="profile-frame">
+            <div class="profile-img">✨</div>
+            <div class="profile-flower">🌸</div>
+        </div>
+        
+        <h1 class="name">Maria Roxy Jean E. Caruana</h1>
+        
+        <div class="birth-info">
+            <span class="birth-date">December 16, 2006</span>
+            <div class="zodiac-sign">
+                <span>♐</span>
+                <span>SAGITTARIUS</span>
+            </div>
+        </div>
+        
+        <div class="contact-bar">
+            <div class="contact-item">
+                <span>📍</span>
+                <span>Purok-4 De-Asis, Kapatagan, Lanao del Norte</span>
+            </div>
+            <div class="contact-item">
+                <span>📮</span>
+                <span>Zone 9214</span>
+            </div>
+            <div class="contact-item">
+                <span>📱</span>
+                <strong>0956-267-7067</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+        <div class="section-header">
+            <div class="section-icon">💐</div>
+            <h2>My Skills</h2>
+        </div>
+        
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span class="skill-icon">🍳</span>
+                <h3 class="skill-name">Cooking</h3>
+                <p class="skill-desc">Creating delicious meals with love and creativity, from traditional Filipino dishes to modern culinary experiments.</p>
+            </div>
+            
+            <div class="skill-card">
+                <span class="skill-icon">💃</span>
+                <h3 class="skill-name">Dancing</h3>
+                <p class="skill-desc">Expressing emotions through movement and rhythm, bringing energy and grace to every performance.</p>
+            </div>
+            
+            <div class="skill-card">
+                <span class="skill-icon">✨</span>
+                <h3 class="skill-name">Cleaning</h3>
+                <p class="skill-desc">Maintaining spotless and organized spaces with attention to detail and a passion for freshness.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Connect Section -->
+    <section class="social-section">
+        <div class="social-container">
+            <h2 class="social-title">Let's Connect</h2>
+            <p class="social-subtitle">Find me on social media</p>
+            
+            <div class="social-grid">
+                <a href="https://www.facebook.com/share/1DRQmW288g/" target="_blank" class="social-btn" title="Facebook">
+                    <span>f</span>
+                    <span class="social-label">Facebook</span>
+                </a>
+                
+                <a href="#" class="social-btn" title="Instagram">
+                    <span>📷</span>
+                    <span class="social-label">Instagram</span>
+                </a>
+                
+                <a href="#" class="social-btn" title="Twitter">
+                    <span>🐦</span>
+                    <span class="social-label">Twitter</span>
+                </a>
+                
+                <a href="#" class="social-btn" title="Email">
+                    <span>✉</span>
+                    <span class="social-label">Email</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="about-section">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--purple-deep); margin-bottom: 1.5rem; font-size: 1.8rem;">About Me</h2>
+            <p class="about-text">
+                Hello! I'm <span class="highlight">Maria Roxy Jean</span>, a Sagittarius born on December 16, 2006, 
+                from the beautiful municipality of <span class="highlight">Kapatagan, Lanao del Norte</span>. I believe in living life with passion, 
+                whether I'm creating magic in the kitchen, moving to the rhythm on the dance floor, or making 
+                spaces shine. Welcome to my digital garden! 🌸
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-flower">🌸 🌺 🌷</div>
+        <p><strong>Maria Roxy Jean E. Caruana</strong></p>
+        <p style="margin-top: 0.5rem;">December 16, 2006 ♐ Sagittarius</p>
+        <p style="margin-top: 0.5rem;">Purok-4 De-Asis, Kapatagan, Lanao del Norte • 9214</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">📱 0956-267-7067</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">Cultivated with 💜 in the Philippines</p>
+    </footer>
+
+    <script>
+        // Gentle parallax for floating flowers
+        document.addEventListener('mousemove', (e) => {
+            const flowers = document.querySelectorAll('.floating-flower');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            flowers.forEach((flower, index) => {
+                const speed = (index + 1) * 10;
+                const xOffset = (0.5 - x) * speed;
+                const yOffset = (0.5 - y) * speed;
+                flower.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+
+</body>
+</html>
